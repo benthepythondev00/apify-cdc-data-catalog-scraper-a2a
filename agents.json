@@ -1,0 +1,203 @@
+[
+  {
+    "name": "CDC Data Catalog Scraper - Public Health Datasets",
+    "description": "Search the CDC data catalog and export dataset identifiers, descriptions, categories, tags, update dates and public links.",
+    "url": "https://apify-cdc-data-catalog-scraper-a2a.example.com/a2a",
+    "version": "1.0.1",
+    "capabilities": [
+      {
+        "name": "search_datasets",
+        "description": "Query the public CDC data catalog on data.cdc.gov and return dataset rows with identifiers, names, descriptions, types, update dates, page views, domains, categories, tags and permalinks.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "health",
+              "description": "Dataset or topic keywords searched against the CDC data catalog on data.cdc.gov, such as health, cancer, diabetes, PLACES or vaccination. 1 to 200 characters. Omitted or blank uses health, matching the Actor default."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum dataset rows returned, 1 to 1000. The Actor passes maxResults as the Socrata catalog limit and slices the response, so a run returns at most the requested number of rows."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One normalized CDC Data Catalog row with fields dataset_id, name, description, type, updated_at, page_views, domain, category, tags, permalink, source and scraped_at. dataset_id is the Socrata resource id (for example swc5-untb), domain is data.cdc.gov, tags is an array of strings or null, and source is the label CDC Data Catalog."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "dataset_summary",
+        "description": "Aggregate returned CDC Data Catalog rows into category, type and domain counts, coverage counts, tag frequencies, page view statistics and the top datasets by page views.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "health",
+              "description": "Dataset or topic keywords searched against the CDC data catalog on data.cdc.gov, such as health, cancer, diabetes, PLACES or vaccination. 1 to 200 characters. Omitted or blank uses health, matching the Actor default."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum dataset rows returned, 1 to 1000. The Actor passes maxResults as the Socrata catalog limit and slices the response, so a run returns at most the requested number of rows."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "dataset_count": {
+                  "type": "integer"
+                },
+                "unique_dataset_count": {
+                  "type": "integer"
+                },
+                "category_count": {
+                  "type": "integer"
+                },
+                "by_category": {
+                  "type": "object"
+                },
+                "by_type": {
+                  "type": "object"
+                },
+                "by_domain": {
+                  "type": "object"
+                },
+                "with_description_count": {
+                  "type": "integer"
+                },
+                "with_updated_at_count": {
+                  "type": "integer"
+                },
+                "with_page_views_count": {
+                  "type": "integer"
+                },
+                "with_tags_count": {
+                  "type": "integer"
+                },
+                "with_permalink_count": {
+                  "type": "integer"
+                },
+                "tag_count": {
+                  "type": "integer"
+                },
+                "top_tags": {
+                  "type": "object"
+                },
+                "page_views_total": {
+                  "type": "integer"
+                },
+                "page_views_average": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "page_views_median": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "page_views_max": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "top_datasets_by_page_views": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-gh8Yp898PYbJsP2gQ-oPqnLgS7pv-cdc-data-catalog-scraper.png",
+    "agent_card_url": "https://apify-cdc-data-catalog-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/cdc-data-catalog-scraper"
+  }
+]

@@ -1,0 +1,54 @@
+# CDC Data Catalog Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the CDC Data Catalog Scraper Apify Actor, returning public health dataset rows and deterministic catalog summaries.
+
+## What it is
+
+CDC Data Catalog Scraper A2A is a self-hostable A2A v1.0 agent for searching the CDC data catalog on data.cdc.gov with dataset identifiers, names, descriptions, types, update dates, page views, domains, categories, tags and permalinks. It wraps the public Apify Actor at https://apify.com/benthepythondev/cdc-data-catalog-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `cdc.search_datasets`: query the public CDC data catalog from `query` (topic keywords such as health, cancer, diabetes, PLACES or vaccination; up to 200 characters; default `health`) with `maxResults` (1 to 1000, default 3). The Actor passes maxResults as the Socrata catalog limit and slices the response, so a run returns at most the requested number of rows. Returns rows with dataset_id, name, description, type, updated_at, page_views, domain, category, tags, permalink, source and scraped_at.
+- `cdc.dataset_summary`: run a search and compute dataset_count, unique_dataset_count, category_count, by_category, by_type, by_domain, coverage counts for descriptions, update dates, page views, tags and permalinks, tag_count, top_tags, page view totals, averages, medians and maxima, and the top 10 datasets by page views from the returned rows only. page_views is the point-in-time total reported by data.cdc.gov.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-cdc-data-catalog-scraper-a2a.git
+cd apify-cdc-data-catalog-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default request: query `health`, maxResults 3.
+- A search with no matches makes the Actor run end FAILED with a clear message; the A2A server returns a failed task carrying the run message.
+- Row `source` is the label `CDC Data Catalog`; missing metrics, tags and descriptions are null.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Live prices, plan discounts, limits and terms: https://apify.com/benthepythondev/cdc-data-catalog-scraper
+- Source: https://github.com/benthepythondev00/apify-cdc-data-catalog-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"query":"cancer","maxResults":5}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by the CDC. Verify public health data and consequential decisions against the authoritative source at data.cdc.gov.

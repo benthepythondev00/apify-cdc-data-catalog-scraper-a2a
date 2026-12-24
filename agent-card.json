@@ -1,0 +1,94 @@
+{
+  "name": "CDC Data Catalog Scraper - Public Health Datasets",
+  "description": "Search the CDC data catalog and export dataset identifiers, descriptions, categories, tags, update dates and public links.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-cdc-data-catalog-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.1",
+  "documentationUrl": "https://apify.com/benthepythondev/cdc-data-catalog-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "cdc.search_datasets",
+      "name": "Search the CDC data catalog for public health datasets with identifiers, categories and permalinks",
+      "description": "Query the public CDC data catalog on data.cdc.gov through the Apify Actor and return one structured row per dataset or chart. Maps directly to the Apify Actor input schema: query (dataset or topic keywords such as health, cancer, diabetes, PLACES or vaccination, default health, up to 200 characters) and maxResults (1 to 1000, default 3). Rows carry dataset_id, name, description, type, updated_at, page_views, domain, category, tags, permalink, source and scraped_at. A no-match search makes the Actor run end FAILED; the server returns a failed task with the run message.",
+      "tags": [
+        "cdc",
+        "public-health",
+        "open-data",
+        "datasets",
+        "data-catalog",
+        "socrata",
+        "data-cdc-gov",
+        "health-data",
+        "dataset-search",
+        "apify",
+        "web-scraping"
+      ],
+      "examples": [
+        "Search CDC for cancer datasets, maxResults 10",
+        "Find 25 public health datasets about diabetes",
+        "{\"query\": \"health\", \"maxResults\": 3}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "cdc.dataset_summary",
+      "name": "Summarize CDC data catalog search results by category, type, tags and page views",
+      "description": "Run the same CDC data catalog search and return deterministic aggregates computed only from the returned rows: dataset_count, unique_dataset_count, category_count, by_category, by_type, by_domain, coverage counts for descriptions, update dates, page views, tags and permalinks, tag_count, top_tags, page_views totals, averages, medians and maxima, and the top 10 datasets by page views. No figure is estimated or invented; page_views is the point-in-time total reported by data.cdc.gov.",
+      "tags": [
+        "cdc",
+        "public-health",
+        "open-data",
+        "dataset-statistics",
+        "data-catalog",
+        "category-analysis",
+        "tags",
+        "page-views",
+        "health-data",
+        "apify"
+      ],
+      "examples": [
+        "Summarize CDC datasets for cancer",
+        "Dataset stats for health, maxResults 15",
+        "{\"skill\": \"cdc.dataset_summary\", \"query\": \"health\", \"maxResults\": 15}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-gh8Yp898PYbJsP2gQ-oPqnLgS7pv-cdc-data-catalog-scraper.png"
+}
